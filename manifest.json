@@ -1,6 +1,6 @@
 {
   "name": "Encounter Tokens",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "manifest_version": 1,
   "description": "D&D Beyond encounters to Owlbear tokens, with live HP, AC and initiative sync.",
   "author": "Icon",
