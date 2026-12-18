@@ -2,7 +2,7 @@
   "name": "Encounter Tokens",
   "version": "0.2.0",
   "manifest_version": 1,
-  "description": "D&D Beyond encounters to tokens, and live HP, AC and initiative sync with Stat Bubbles and Pretty Sordid. Paste-in works without the browser extension.",
+  "description": "D&D Beyond encounters to Owlbear tokens, with live HP, AC and initiative sync.",
   "author": "Icon",
   "icon": "/encounter-tokens/icon.svg",
   "action": {
