@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Encounter Tokens</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <h1>Encounter Tokens</h1>
+
+    <section id="ddb" class="ddbbox"></section>
+
+    <section>
+      <label for="paste" class="lead">Paste stat blocks, or one creature per line</label>
+      <textarea id="paste" rows="5" placeholder="3x Goblin AC 15 HP 7 (2d6) Small&#10;Ogre x2 AC 11 HP 59 (7d10+21) Large&#10;&#10;…or paste whole stat blocks from a monster page."></textarea>
+      <div class="row">
+        <button id="read" class="primary">Read</button>
+        <button id="manual">Add blank</button>
+        <button id="clear">Clear list</button>
+      </div>
+    </section>
+
+    <section id="groups"></section>
+
+    <section class="opts">
+      <div class="optgrid">
+        <label><input type="checkbox" id="opt-border" /> Borders</label>
+        <label><input type="checkbox" id="opt-roll" /> Roll HP from dice</label>
+        <label><input type="checkbox" id="opt-number" /> Number duplicates</label>
+        <label><input type="checkbox" id="opt-label" /> Name label</label>
+        <label><input type="checkbox" id="opt-hide-stats" /> Hide HP/AC from players</label>
+        <label><input type="checkbox" id="opt-add-hidden" /> Add tokens hidden</label>
+      </div>
+      <div id="border-opts" class="row">
+        <select id="opt-border-width" aria-label="Border width">
+          <option value="thin">Thin</option>
+          <option value="medium">Medium</option>
+          <option value="thick">Thick</option>
+        </select>
+        <input type="color" id="opt-border-color" aria-label="Border color for every creature" title="Border color for every creature" />
+        <span id="swatches"></span>
+      </div>
+    </section>
+
+    <button id="add" class="primary wide">Add tokens to the scene</button>
+    <p id="status" role="status"></p>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "Encounter Tokens",
+  "version": "0.2.0",
+  "manifest_version": 1,
+  "description": "D&D Beyond encounters to tokens, and live HP, AC and initiative sync with Stat Bubbles and Pretty Sordid. Paste-in works without the browser extension.",
+  "author": "Icon",
+  "icon": "/encounter-tokens/icon.svg",
+  "action": {
+    "title": "Encounter Tokens",
+    "icon": "/encounter-tokens/icon.svg",
+    "popover": "/encounter-tokens/index.html",
+    "width": 420,
+    "height": 640
+  },
+  "background_url": "/encounter-tokens/background.html"
+}
