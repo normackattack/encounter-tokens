@@ -4,16 +4,22 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Encounter Tokens</title>
-    <link rel="stylesheet" href="./style.css?v=21bee24793" />
+    <link rel="stylesheet" href="./style.css?v=4e608d999e" />
   </head>
   <body>
     <h1>Encounter Tokens</h1>
+    <nav class="tabs" id="tabs" role="tablist">
+      <button id="tab-tokens-btn" role="tab" aria-selected="true" aria-controls="tab-tokens">Tokens</button>
+      <button id="tab-combat-btn" role="tab" aria-selected="false" aria-controls="tab-combat">Combat</button>
+    </nav>
+    <section id="tab-combat" role="tabpanel" hidden></section>
+    <div id="tab-tokens" role="tabpanel">
 
     <section id="ddb" class="ddbbox"></section>
 
     <section>
       <label for="paste" class="lead">Paste stat blocks, or one creature per line</label>
-      <textarea id="paste" rows="5" placeholder="3x Goblin AC 15 HP 7 (2d6) Small&#10;Ogre x2 AC 11 HP 59 (7d10+21) Large&#10;&#10;…or paste whole stat blocks from a monster page."></textarea>
+      <textarea id="paste" rows="5" placeholder="3x Goblin AC 15 HP 7 Small&#10;Ogre x2 AC 11 HP 59 Large&#10;Dice are optional: HP 7 (2d6) lets you roll instead.&#10;&#10;…or paste whole stat blocks from a monster page."></textarea>
       <div class="row">
         <button id="read" class="primary">Read</button>
         <button id="manual">Add blank</button>
@@ -26,26 +32,38 @@
     <section class="opts">
       <div class="optgrid">
         <label><input type="checkbox" id="opt-border" /> Borders</label>
-        <label><input type="checkbox" id="opt-roll" /> Roll HP from dice</label>
+        <label id="roll-wrap" hidden><input type="checkbox" id="opt-roll" /> Roll HP from dice instead of the HP shown</label>
         <label><input type="checkbox" id="opt-number" /> Number duplicates</label>
-        <label><input type="checkbox" id="opt-label" /> Name label</label>
+        <label><input type="checkbox" id="opt-label" /> Name tag</label>
         <label><input type="checkbox" id="opt-hide-stats" /> Hide HP/AC from players</label>
         <label><input type="checkbox" id="opt-add-hidden" /> Add tokens hidden</label>
       </div>
-      <div id="border-opts" class="row">
-        <select id="opt-border-width" aria-label="Border width">
-          <option value="thin">Thin</option>
-          <option value="medium">Medium</option>
-          <option value="thick">Thick</option>
-        </select>
-        <input type="color" id="opt-border-color" aria-label="Border color for every creature" title="Border color for every creature" />
-        <span id="swatches"></span>
+      <p id="roll-note" class="muted"></p>
+      <div id="border-opts">
+        <div class="row">
+          <select id="opt-border-width" aria-label="Border width">
+            <option value="thin">Thin</option>
+            <option value="medium">Medium</option>
+            <option value="thick">Thick</option>
+          </select>
+        </div>
+        <div class="row">
+          <span class="bordername">Monsters</span>
+          <input type="color" id="opt-border-color" aria-label="Border color for monsters" title="Border color for monsters and pasted creatures" />
+          <span id="swatches"></span>
+        </div>
+        <div class="row">
+          <span class="bordername">Players</span>
+          <input type="color" id="opt-pc-border-color" aria-label="Border color for player characters" title="Border color for player characters" />
+          <span id="pc-swatches"></span>
+        </div>
       </div>
     </section>
 
     <button id="add" class="primary wide">Add tokens to the scene</button>
     <p id="status" role="status"></p>
+    </div>
 
-    <script type="module" src="./main.js?v=8a01515be4"></script>
+    <script type="module" src="./main.js?v=83ce57e2bc"></script>
   </body>
 </html>
