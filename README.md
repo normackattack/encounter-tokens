@@ -118,6 +118,13 @@ login cookie is copied anywhere.
 Only the GM's browser reads or writes D&D Beyond. Players need nothing beyond Encounter
 Tokens being on in the room.
 
+- **Encounters from the Multiverse Codex (0.6.0):** the Codex's Send button opens `codex.html` on
+  the same Pages site. With the extension on, that page makes the encounter in your D&D Beyond
+  campaign (monsters found by name, and your player characters), reads it
+  back to check it, and marks it as the open encounter. Owlbear's main D&D Beyond button then
+  places it. A Codex creature D&D Beyond does not have is placed in Owlbear with the Codex's HP
+  and AC and tracked there only. Sending the same encounter twice does not make a second copy.
+
 ## Install on a computer (Chrome, Vivaldi or Edge)
 
 1. Unzip `encounter-tokens-extension.zip`. It holds one folder, `extension`, and this README.
@@ -236,7 +243,7 @@ engineering; its code was not opened.
 ```
 npm install
 npm run build     # dist/ (web-hosted Owlbear pages), extension/, build/encounter-tokens-extension.zip
-npm test          # 315 tests: parsing, layout, D&D Beyond readers, extension hub, sync loop, HP and initiative rules, popover, built files
+npm test          # 336 tests: parsing, layout, D&D Beyond readers, extension hub, sync loop, HP and initiative rules, popover, built files
 ```
 
 `npm run build` hosts the Owlbear pages at the `owlOrigin` address in package.json
