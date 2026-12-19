@@ -4,15 +4,19 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Encounter Tokens</title>
-    <link rel="stylesheet" href="./style.css?v=4e608d999e" />
+    <link rel="stylesheet" href="./style.css?v=2342fcf8e8" />
   </head>
   <body>
     <h1>Encounter Tokens</h1>
     <nav class="tabs" id="tabs" role="tablist">
       <button id="tab-tokens-btn" role="tab" aria-selected="true" aria-controls="tab-tokens">Tokens</button>
       <button id="tab-combat-btn" role="tab" aria-selected="false" aria-controls="tab-combat">Combat</button>
+      <button id="tab-hp-btn" role="tab" aria-selected="false" aria-controls="tab-hp">HP</button>
+      <button id="tab-dice-btn" role="tab" aria-selected="false" aria-controls="tab-dice">Dice</button>
     </nav>
     <section id="tab-combat" role="tabpanel" hidden></section>
+    <section id="tab-hp" role="tabpanel" hidden></section>
+    <section id="tab-dice" role="tabpanel" hidden></section>
     <div id="tab-tokens" role="tabpanel">
 
     <section id="ddb" class="ddbbox"></section>
@@ -64,6 +68,6 @@
     <p id="status" role="status"></p>
     </div>
 
-    <script type="module" src="./main.js?v=83ce57e2bc"></script>
+    <script type="module" src="./main.js?v=5133c5a993"></script>
   </body>
 </html>

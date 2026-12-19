@@ -20,14 +20,46 @@ login cookie is copied anywhere.
   on many tokens, each at none, 1/4, 1/2, x1 or x2. "Hide numbers from players" leaves
   players nothing on that token, or a plain bar with no numbers when the GM turns that on in
   Combat, Settings. Players can edit tokens they control whose numbers are not hidden.
+- **HP tab (GM):** every token's HP, Max, Temp HP and AC in one table, with "Hide" per token.
+  **Show** all tokens or only the ones selected on the map. Pick **Damage** or **Heal** to
+  tick tokens (the selected ones start ticked; the top box ticks all), type the amount or
+  press **Use last roll**, set each token's multiplier with its arrows (or Left, Right and R
+  on the row), see each token's new HP, and press Apply; damage comes off Temp HP first.
+  **Overwrite Multiple** sets HP, Max, Temp HP or AC on every ticked token; a blank box
+  leaves that number. Drag a row by `::` to set your own order (kept on the token as Stat
+  Bubbles kept it). Click a picture to select the token (Shift or Ctrl adds), double-click
+  to center on it. In the Select tool, the Encounter Tokens button or Shift+S opens the
+  panel; Shift+S closes it again.
+- **Dice tab (everyone):** a roll line and the scene's shared roll log. Standard notation:
+  `2d20kh1+5`, `4d6dl1`, `1d8+3d6`, `d%`, `2d6!`, `8d6/2` (a fraction is rounded down). Start the roll with a command,
+  or pick it in the list (Up and Down in the box change it): GM `r` roll for all, `gr` roll
+  only the GM sees, `d` damage roll and `h` healing roll, which open the HP tab with that
+  total filled in; players `r` and `pr` (private, only they see it). Each roll in the log has
+  **Roll again** (same kind of roll), and for the GM **Use roll**. The log shows the newest 50
+  rolls in the scene, with Stat Bubbles' old rolls, and each player keeps their own newest 25.
 - **Initiative:** the **Combat** tab is the tracker, for the GM and players (players do not
-  see hidden tokens). Right-click tokens, **Add to initiative**. Type each count, **Sort**
-  (highest first, or lowest in Settings), **Next** and **Back** walk the turns and count the
-  rounds, **Reset** sets the round to 1, double-click a row to find the token. Other
-  extensions can set the round on `general.initiative.setRound`. The GM also gets **All
-  tokens' HP and AC**, one table to edit every token's numbers and hide them from players.
-  Settings hold the bar's place (above or below the token, always outside its border ring so
-  the name tag below stays clear), the turn marker, and name tags.
+  see hidden tokens). Right-click tokens, **Add to initiative**. Two styles, picked in
+  Settings, as Pretty Sordid has:
+  - **Counting:** type each count, **Sort** (highest first, or lowest in Settings), **Next**
+    and **Back** walk the turns and count the rounds.
+  - **Checkbox:** Party and Adversaries lists (player characters go to Party, the rest to
+    Adversaries). A ticked box means that token has not acted. Untick it to take the turn;
+    tick the current token again to hand the turn back to the one before. **New round**
+    ticks every box again and adds a round when everyone has acted, or all but one in a list
+    of two or more. Players can tick only Party tokens, and press New round only when the
+    round is done. **Edit order** lets the GM drag tokens within and between the lists, an
+    empty list included (with the handle focused, Up and Down move a token, Left and Right
+    move it to the other list). This style keeps its own turn: live sync still copies each
+    count from D&D Beyond but does not take the turn from it or send the turn back.
+  The round shows with **-**, **Reset** and **+** (Reset leaves **Undo reset** until the next
+  round, and a notice unless turned off). Settings can hide Back and the round controls, or
+  turn the round counter off, which tells other extensions there is no round. Other
+  extensions can set the round on `general.initiative.setRound`. Double-click a row to find
+  the token; the tokens selected on the map are marked.
+- **Settings (Combat, GM):** the bar's place (above or below the token, always outside its
+  border ring so the name tag below stays clear), space between token and bar, the plain
+  bar for players, the turn marker, and name tags. **Change for: This scene only** gives the
+  open scene its own value for any of those, with a box to go back to the room's.
 - **Live sync, D&D Beyond to Owlbear:** HP, temp HP and AC of the players you pick, and of
   the encounter's monsters, go onto their tokens. Tokens made by the import
   are linked already. Other tokens are matched by name: monsters also by max HP and AC
@@ -42,7 +74,9 @@ login cookie is copied anywhere.
   tab, in D&D Beyond's turn order, so Next walks the same turns. The current turn comes only
   from an open combat tracker tab; with none open, the current turn in Owlbear is left as it
   is. Entries you added by hand go in by their own count. A creature you take out of
-  initiative stays out until its D&D Beyond initiative changes.
+  initiative stays out until its D&D Beyond initiative changes. The round is copied when it
+  changes in D&D Beyond, so a round you set with Owlbear's buttons stays until D&D Beyond
+  moves on. In Checkbox style only the counts are copied.
 - **Temp HP first, from D&D Beyond too:** when D&D Beyond's HP drops while its Temp HP stays
   the same and above 0, the token gets the damage taken off Temp HP first, and with
   send-back on the corrected HP and Temp HP go back to D&D Beyond.
@@ -86,10 +120,12 @@ Tokens being on in the room.
    (in Vivaldi: Settings, Privacy and security, Clear browsing data, Cached images and files),
    or Owlbear may keep showing the old one and say "Unable to load extension".
 5. If **Stat Bubbles for D&D** or **Pretty Sordid** is on in the room, turn it off: Encounter
-   Tokens does both now. Tokens keep their HP, AC, Temp HP, hidden flag, initiative and Stat
-   Bubbles name tags, and the room keeps Stat Bubbles' bar settings until you change them in
-   Combat, Settings. Not carried over: Stat Bubbles' dice roller and roll log, its scene-only
-   setting overrides, and Pretty Sordid's checkbox mode.
+   Tokens does both now. Tokens keep their HP, AC, Temp HP, hidden flag, list order,
+   initiative, checkbox group and flag, and Stat Bubbles name tags. The room keeps Stat
+   Bubbles' bar settings and each scene its own Stat Bubbles scene settings until you change
+   them in Combat, Settings, and Pretty Sordid's sort, checkbox style and notice settings
+   carry over, with Pretty Sordid's round counter and Back controls choices and its option to
+   select the token whose turn it is. Stat Bubbles' old rolls show in the Dice tab's log.
 
 ## Install on an Android phone (Vivaldi)
 
@@ -143,9 +179,16 @@ them, and **Add tokens** asks for art from your Owlbear library for each creatur
   Stat Bubbles for D&D uses, so tokens set up with it keep their numbers. The bar, bubbles,
   name tag and turn marker are drawn by Encounter Tokens' background page in each browser as
   local items attached to the token: they follow it and cannot be clicked.
-- Initiative: item key `com.pretty-initiative/metadata` (`count`, `active`) and scene keys
-  `com.pretty-initiative/order` and `com.pretty-initiative/roundCount`, the same names Pretty
-  Sordid uses, so tokens already in its tracker stay in initiative. Round changes are also
+- Initiative: item key `com.pretty-initiative/metadata` (`count`, `active`, and for the
+  checkbox style `group`, `ready`, `groupIndex`) and scene keys `com.pretty-initiative/order`,
+  `com.pretty-initiative/roundCount` and `com.pretty-initiative/previousStack`, the same names
+  Pretty Sordid uses, so tokens already in its tracker stay in initiative.
+- Rolls: one scene key per player, `com.icon-encounter-tokens/rolls/<player id>`, newest first,
+  so two people rolling at once do not overwrite each other. Owlbear's docs give no size limit
+  for scene metadata, so each player keeps 25 rolls of at most 200 characters. Stat Bubbles'
+  `com.owlbear-rodeo-bubbles-extension/diceRolls` is read, never written.
+- Dice: @dice-roller/rpg-dice-roller 5.5.4 (MIT), built as its own `dice.js` and loaded the
+  first time someone rolls, so the panel opens as fast as before. Round changes are also
   announced on `general.initiative.roundChange` for other extensions.
 - Border: a Circle shape attached to the token, so it moves and deletes with it. The name
   tag is drawn below the token, outside the ring. Tokens placed by older versions with
@@ -164,7 +207,8 @@ AboveVTT (`DDBApi.js`, AGPL-3.0: token, encounter and monster calls), Beyond in 
 HP write and re-read, campaign character list), dnd_bot_dashboard and ddb-importer (max HP
 and AC rules), Beyond20 and Beyond Health (sheet reading), Pretty Sordid v1.6.2 and Stat
 Bubbles for D&D 1.9.13 (GPL-3.0: metadata key names and how each feature behaves, read to
-rebuild them; none of their code is used). DDB Gamelog's license forbids reverse
+rebuild them; none of their code is used). The dice roller is @dice-roller/rpg-dice-roller
+(MIT), used as a library. DDB Gamelog's license forbids reverse
 engineering; its code was not opened.
 
 ## Build and test
@@ -172,7 +216,7 @@ engineering; its code was not opened.
 ```
 npm install
 npm run build     # dist/ (web-hosted Owlbear pages), extension/, build/encounter-tokens-extension.zip
-npm test          # parsing, layout, D&D Beyond readers, extension hub, sync loop, HP and initiative rules, popover, built files
+npm test          # 242 tests: parsing, layout, D&D Beyond readers, extension hub, sync loop, HP and initiative rules, popover, built files
 ```
 
 `npm run build` hosts the Owlbear pages at the `owlOrigin` address in package.json
