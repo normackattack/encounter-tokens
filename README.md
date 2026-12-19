@@ -124,6 +124,14 @@ Tokens being on in the room.
   back to check it, and marks it as the open encounter. Owlbear's main D&D Beyond button then
   places it. A Codex creature D&D Beyond does not have is placed in Owlbear with the Codex's HP
   and AC and tracked there only. Sending the same encounter twice does not make a second copy.
+- **Codex creatures as D&D Beyond homebrew (0.7.0):** a Codex monster with a creator-facing stat
+  block (the Butcher, Gorethian, the Maul) can be made as your homebrew monster on D&D Beyond from
+  that block, so it is in the encounter on both sides. Your own homebrew with the same name is used
+  instead of making another. The extension fills D&D Beyond's own homebrew builder forms from a
+  dndbeyond.com tab (it opens one in the background if none is open); the method follows
+  beyond-mcp's documented builder protocol (MIT). Anything the builder does not list (a resistance
+  "of the type chosen", a language it lacks) is named on the page, not guessed. If the homebrew
+  cannot be made, that creature goes to Owlbear only with the Codex's numbers, and the reason is shown.
 
 ## Install on a computer (Chrome, Vivaldi or Edge)
 
@@ -243,7 +251,7 @@ engineering; its code was not opened.
 ```
 npm install
 npm run build     # dist/ (web-hosted Owlbear pages), extension/, build/encounter-tokens-extension.zip
-npm test          # 336 tests: parsing, layout, D&D Beyond readers, extension hub, sync loop, HP and initiative rules, popover, built files
+npm test          # 354 tests: parsing, layout, D&D Beyond readers, extension hub, sync loop, HP and initiative rules, popover, built files
 ```
 
 `npm run build` hosts the Owlbear pages at the `owlOrigin` address in package.json
