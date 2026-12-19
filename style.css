@@ -120,9 +120,12 @@ body.embed { padding: 8px; }
 .flag { width: 18px; height: 18px; }
 /* HP tab */
 .picbtn { padding: 0; border: none; background: none; cursor: pointer; }
+.picbtn.picked { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 4px; }
+tr.faded .picbtn, tr.faded .initname { opacity: 0.6; }
 .rowimg { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; display: block; background: rgba(128,128,128,0.3); }
 .mult { white-space: nowrap; }
 .multval { display: inline-block; min-width: 2.4em; text-align: center; }
+button.multval { background: none; border: none; color: inherit; cursor: pointer; font: inherit; padding: 0 2px; }
 #tab-hp tr[tabindex]:focus { outline: 1px solid var(--accent); }
 /* Dice tab */
 #dice-in { flex: 1; min-width: 6em; }
@@ -135,3 +138,10 @@ body.embed { padding: 8px; }
 .grow { flex: 1; }
 #cb-groups.editing [data-list] { min-height: 36px; border: 1px dashed var(--muted, #888); border-radius: 6px; }
 .emptyhint { padding: 6px 4px; }
+
+.namerow { display: flex; gap: 8px; align-items: center; }
+.namerow input[type="text"] { flex: 1; min-width: 0; }
+.namerow .check { margin-top: 0; white-space: nowrap; }
+@keyframes et-bounce { 0% { transform: translateY(-6px); } 40% { transform: translateY(0); } 60% { transform: translateY(-3px); } 100% { transform: translateY(0); } }
+.rollrow.fresh .rolltotal { display: inline-block; animation: et-bounce 0.6s ease-out both; animation-delay: var(--bounce-delay, 0ms); }
+@media (prefers-reduced-motion: reduce) { .rollrow.fresh .rolltotal { animation: none; } }

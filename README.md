@@ -20,19 +20,27 @@ login cookie is copied anywhere.
   on many tokens, each at none, 1/4, 1/2, x1 or x2. "Hide numbers from players" leaves
   players nothing on that token, or a plain bar with no numbers when the GM turns that on in
   Combat, Settings. Players can edit tokens they control whose numbers are not hidden.
+  The **Name tag** box beside the name turns a tag on or off for that one token, also on a
+  token you placed by hand; a token showing Owlbear's own label gets the label as its name
+  and tag, and gets the label back when the tag is turned off. The name box edits the name
+  the tag shows, a Stat Bubbles name included. AC goes up to 999.
 - **HP tab (GM):** every token's HP, Max, Temp HP and AC in one table, with "Hide" per token.
-  **Show** all tokens or only the ones selected on the map. Pick **Damage** or **Heal** to
-  tick tokens (the selected ones start ticked; the top box ticks all), type the amount or
+  **Show** all tokens or only the ones selected on the map (clicking empty map keeps the last
+  selection, and ticked tokens stay listed); selected tokens are outlined. Pick **Damage** or **Heal** to
+  tick tokens (the last selected ones start ticked and ticks carry over between actions; the top box ticks all), type the amount or
   press **Use last roll**, set each token's multiplier with its arrows (or Left, Right and R
-  on the row), see each token's new HP, and press Apply; damage comes off Temp HP first.
+  on the row; click the multiplier to set it back to x1), see each token's new HP, and press Apply; damage comes off Temp HP first.
   **Overwrite Multiple** sets HP, Max, Temp HP or AC on every ticked token; a blank box
-  leaves that number. Drag a row by `::` to set your own order (kept on the token as Stat
-  Bubbles kept it). Click a picture to select the token (Shift or Ctrl adds), double-click
-  to center on it. In the Select tool, the Encounter Tokens button or Shift+S opens the
-  panel; Shift+S closes it again.
+  leaves that number. In Heal and Overwrite Multiple the numbers stay editable per token;
+  Damage and Heal leave out tokens with no max HP. Drag a row by `::` to set your own order,
+  in any action (kept on the token as Stat Bubbles kept it). Click a picture to select the token (click
+  again to deselect, Shift or Ctrl adds), double-click to center on it. In the Select tool,
+  the Encounter Tokens button or Shift+S opens the panel on the Dice tab with the cursor in
+  the roll box, or closes it if it is open.
 - **Dice tab (everyone):** a roll line and the scene's shared roll log. Standard notation:
   `2d20kh1+5`, `4d6dl1`, `1d8+3d6`, `d%`, `2d6!`, `8d6/2` (a fraction is rounded down). Start the roll with a command,
-  or pick it in the list (Up and Down in the box change it): GM `r` roll for all, `gr` roll
+  or pick it in the list (Up, Down, Tab or Shift+Tab in the box change it); the line under the box says what
+  Enter will roll, or that the text is not a roll: GM `r` roll for all, `gr` roll
   only the GM sees, `d` damage roll and `h` healing roll, which open the HP tab with that
   total filled in; players `r` and `pr` (private, only they see it). Each roll in the log has
   **Roll again** (same kind of roll), and for the GM **Use roll**. The log shows the newest 50
@@ -55,10 +63,17 @@ login cookie is copied anywhere.
   round, and a notice unless turned off). Settings can hide Back and the round controls, or
   turn the round counter off, which tells other extensions there is no round. Other
   extensions can set the round on `general.initiative.setRound`. Double-click a row to find
-  the token; the tokens selected on the map are marked.
-- **Settings (Combat, GM):** the bar's place (above or below the token, always outside its
-  border ring so the name tag below stays clear), space between token and bar, the plain
-  bar for players, the turn marker, and name tags. **Change for: This scene only** gives the
+  the token; the tokens selected on the map are marked. While a fight runs (a turn is set,
+  the round is past 1, or in Checkbox style someone has acted), Encounter Tokens' button in
+  Owlbear's top bar shows the round ("R3", or "On" with the round counter off) for everyone,
+  and opening it goes straight to the Combat tab. With the round counter off, only a set turn
+  or an acted flag counts. Once the fight ends, it opens on the tab used last again.
+- **Settings (Combat, GM):** the bar's place (above or below the token, outside its border
+  ring so the name tag below stays clear), space between token and bar (a negative number
+  brings the bar and bubbles in over the token, as Stat Bubbles' offset could), the plain
+  bar for players (0 to 20 steps), the turn marker, name tags, and the name tag's place (below
+  the token, or past the HP bar, which is above it when the bar is on top, as Stat Bubbles
+  drew it). The space runs from -200 to 200. **Change for: This scene only** gives the
   open scene its own value for any of those, with a box to go back to the room's.
 - **Live sync, D&D Beyond to Owlbear:** HP, temp HP and AC of the players you pick, and of
   the encounter's monsters, go onto their tokens. Tokens made by the import
@@ -178,7 +193,12 @@ them, and **Add tokens** asks for art from your Owlbear library for each creatur
   `health`, `max health`, `temporary health`, `armor class` and `hide`, the same names
   Stat Bubbles for D&D uses, so tokens set up with it keep their numbers. The bar, bubbles,
   name tag and turn marker are drawn by Encounter Tokens' background page in each browser as
-  local items attached to the token: they follow it and cannot be clicked.
+  local items attached to the token: they follow it and cannot be clicked. The name tag and the
+  "Turn" marker are drawn as map text on a dark box, sized from the token (text 14% of its
+  smaller side: about a seventh of a square for a Medium token, with the box about a fifth;
+  twice that for a Large one), so
+  they zoom with the map like the token. They are not Owlbear labels, which keep one size on
+  screen at every zoom.
 - Initiative: item key `com.pretty-initiative/metadata` (`count`, `active`, and for the
   checkbox style `group`, `ready`, `groupIndex`) and scene keys `com.pretty-initiative/order`,
   `com.pretty-initiative/roundCount` and `com.pretty-initiative/previousStack`, the same names
@@ -216,7 +236,7 @@ engineering; its code was not opened.
 ```
 npm install
 npm run build     # dist/ (web-hosted Owlbear pages), extension/, build/encounter-tokens-extension.zip
-npm test          # 242 tests: parsing, layout, D&D Beyond readers, extension hub, sync loop, HP and initiative rules, popover, built files
+npm test          # 315 tests: parsing, layout, D&D Beyond readers, extension hub, sync loop, HP and initiative rules, popover, built files
 ```
 
 `npm run build` hosts the Owlbear pages at the `owlOrigin` address in package.json
@@ -243,6 +263,12 @@ since D&D Beyond does not give a character's size here. A character who already 
 in the scene (linked, the same name, or a unique first name) gets no second token: that
 token is linked and synced instead. When more than one token could be that character, none is
 added or linked, and the panel names the character.
+
+Under **Player characters to add and follow**, every character in the encounter just read
+starts ticked. Untick one to leave it out: its row leaves the list, **Add** and the one press
+do not place it, and the live sync does not follow it. The untick is kept in the room, so the
+same character stays out of later encounters until it is ticked again, which brings its row
+back.
 
 ## Token art
 When an encounter is read from D&D Beyond, each creature's token, monsters and player
